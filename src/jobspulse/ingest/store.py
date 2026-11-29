@@ -25,10 +25,12 @@ async def failed_paths(session: AsyncSession) -> set[str]:
 
 
 async def save_document(session: AsyncSession, record: dict, parsed: ParsedDoc) -> None:
-    """One manifest record + its parsed pages -> documents and pages. Clears an old failure."""
+    """Save a document once, even if two workers parse the same file concurrently."""
     title = record.get("title") or parsed.title or Path(record["path"]).stem
-    document = Document(
-        external_id=document_id(record["sha256"]),
+    doc_id = document_id(record["sha256"])
+
+    stmt = insert(Document).values(
+        external_id=doc_id,
         title=title[:500],
         source_url=record["url"],
         licence=(record.get("licence") or "")[:200],
@@ -42,11 +44,27 @@ async def save_document(session: AsyncSession, record: dict, parsed: ParsedDoc) 
             "tables": sum(p.tables for p in parsed.pages),
             "chars": sum(len(p.text) for p in parsed.pages),
         },
-        pages=[Page(page_no=p.page_no, text=p.text, headings=p.headings) for p in parsed.pages],
     )
-    session.add(document)
+    stmt = stmt.on_conflict_do_nothing(index_elements=[Document.external_id]).returning(Document.id)
+
+    result = await session.execute(stmt)
+    document_pk = result.scalar_one_or_none()
+
+    if document_pk is not None:
+        session.add_all(
+            [
+                Page(
+                    document_id=document_pk,
+                    page_no=page.page_no,
+                    text=page.text,
+                    headings=page.headings,
+                )
+                for page in parsed.pages
+            ]
+        )
+
     await session.execute(delete(ParseFailure).where(ParseFailure.path == record["path"]))
-    await session.commit()  # one transaction per file: a crash never leaves half a document
+    await session.commit()
 
 
 async def save_failure(session: AsyncSession, record: dict, error: ParseError) -> None:

@@ -386,8 +386,8 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 
 ### Live ingestion
 
-- JobsPulse on Render: ___ of 5 documents done, ___ failed. The reasons:
-- A request without the token gets status ___
+- JobsPulse on Render: 5 of 5 documents done, 0 failed. The reasons: All five documents downloaded and processed successfully from their source URLs.
+- A request without the token gets status 401
 
 ### Week 2 against Monday's estimate
 

@@ -362,3 +362,38 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 ### One thing that went wrong today, and how I fixed it
 
 - The extraction missed area, gender and age-group details even though they were present in the reports. The extraction prompt needed improvement to capture these document dimensions.
+
+
+### D10 · Queue and worker
+
+- First run: 10 documents queued, finished in 52 s. Done 9 , skipped 0 , failed 1
+- Pace: 5.2 s per document (INGEST_RPM = 12.0 , INGEST_CONCURRENCY = 2 )
+
+### Kill test
+
+- Queued: 10. At the kill: queued 3 , running 2 , done 5 , failed 0
+- After the new worker: done 9 + skipped 1 + failed 0 = 10 (must be 20)
+- Documents in the database: 19 , different ids: 19 (must be equal)
+- The interrupted items came back after 60 s. Why that long: ARQ visibility timeout allowed interrupted jobs to become available for retry.
+- Why nothing was doubled (one sentence, in my own words): Existing documents were checked by their external ID, so already-ingested documents were skipped instead of inserted again.
+
+### Dead-letter list
+
+| Stage (parse / extract / download / gave up) | Items | What I did |
+|---|---|---|
+| gave up | 4 | Inspected the repeated PLFS Annual Report 2017-18 failures |
+| gave up after 3 tries | 1 | Retried; existing 643-page document was safely skipped |
+
+### Live ingestion
+
+- JobsPulse on Render: ___ of 5 documents done, ___ failed. The reasons:
+- A request without the token gets status ___
+
+### Week 2 against Monday's estimate
+
+- docs/CAPACITY.md said: 4770 pages, 3172910 tokens. docs/INGEST_REPORT.md says: 5258 pages, 4641626 tokens
+- The difference, and why: Actual ingestion had 488 more pages and 1,468,716 more estimated tokens. The token count increased faster because the actual documents had more text per page than the initial estimate.
+
+### One thing that went wrong today, and how I fixed it
+
+- The PLFS Annual Report 2017-18 appeared multiple times in the dead-letter list due to a duplicate external ID error. I retried the failed items; duplicate URLs were deduplicated and the existing 643-page document was skipped safely.

@@ -397,3 +397,45 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 ### One thing that went wrong today, and how I fixed it
 
 - The PLFS Annual Report 2017-18 appeared multiple times in the dead-letter list due to a duplicate external ID error. I retried the failed items; duplicate URLs were deduplicated and the existing 643-page document was skipped safely.
+
+## Answer key
+
+### Q1. Youth unemployment rate in Tamil Nadu (age 15–29)
+- Document title: PLFS Annual Report 2023-24
+- Page number: 134
+
+### Q2. Difference between usual status and current weekly status
+- Document title: PLFS Annual Report 2023-24
+- Page number: 512–513
+
+### Q3. Female labour force participation rate in India (PLFS 2023–24)
+- Document title: PLFS Annual Report 2023-24
+- Page number: 35
+
+### Q4. Educated youth unemployment trend in Tamil Nadu
+- Document title: not in my corpus
+- Page number: not in my corpus
+
+### Q5. Urban unemployment rate comparison: Tamil Nadu vs Karnataka
+- Document title: PLFS Quarterly Bulletin July-September 2024
+- Page number: 48
+
+### Q6. Chennai IT companies jobs added next year
+- Document title: not in my corpus
+- Page number: not in my corpus
+
+### Q7. Women employment rate in Tamil Nadu (age 15–29)
+- Document title: PLFS Annual Report 2023-24
+- Page number: 128
+
+### Q8. Indian states with highest educated youth unemployment
+- Document title: not in my corpus
+- Page number: not in my corpus
+
+### Q9. What percentage of Tamil Nadu's workforce is employed in agriculture, manufacturing and services?
+- Document title: PLFS Annual Report 2023-24
+- Page number: 234
+
+### Q10. How does the unemployment rate differ between male and female graduates in Tamil Nadu?
+- Document title: PLFS Annual Report 2023-24
+- Page number: 266–267

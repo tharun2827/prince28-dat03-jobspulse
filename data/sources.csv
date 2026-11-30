@@ -1,4 +1,4 @@
-# Sources for JobsPulse. One row per file to download. Lines starting with # are notes.
+﻿# Sources for JobsPulse. One row per file to download. Lines starting with # are notes.
 # Start target: PLFS annual reports for 3 years
 # Where to look:
 #   https://mospi.gov.in/
@@ -27,3 +27,5 @@ url,source,licence,title
 "https://mospi.gov.in/sites/default/files/publication_reports/QuarterlyBulletinPLFS_July_September_2024.pdf",mospi,"Public MoSPI publication. Cite report, table and period.","PLFS Quarterly Bulletin July-September 2024"
 "https://www.mospi.gov.in/sites/default/files/publication_reports/PLFS_Quarterly_Bulletin_Oct-Dec24.pdf",mospi,"Public MoSPI publication. Cite report, table and period.","PLFS Quarterly Bulletin October-December 2024"
 "https://www.mospi.gov.in/sites/default/files/publication_reports/Quarterly_Bulletin_PLFS_April_June_2024.pdf",mospi,"Public MoSPI publication. Cite report, table and period.","PLFS Quarterly Bulletin April-June 2024"
+"https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf",mospi,"Public MoSPI publication. Cite report, table and period.","PLFS Annual Report 2025-26"
+"https://mospi.gov.in/sites/default/files/publication_reports/QuarterlyBulletinPLFS_April_June%202025.pdf",mospi,"Public MoSPI publication. Cite report, table and period.","PLFS Quarterly Bulletin April-June 2025"

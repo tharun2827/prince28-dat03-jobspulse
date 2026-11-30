@@ -371,9 +371,9 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 
 ### Kill test
 
-- Queued: 10. At the kill: queued 3 , running 2 , done 5 , failed 0
-- After the new worker: done 9 + skipped 1 + failed 0 = 10 (must be 20)
-- Documents in the database: 19 , different ids: 19 (must be equal)
+- Queued: 20. At the kill: queued 11 , running 4 , done 5 , failed 0
+- After the new worker: done 20 + skipped 0 + failed 0 = 20 (must be 20)
+- Documents in the database: 20 , different ids: 20 (must be equal)
 - The interrupted items came back after 60 s. Why that long: ARQ visibility timeout allowed interrupted jobs to become available for retry.
 - Why nothing was doubled (one sentence, in my own words): Existing documents were checked by their external ID, so already-ingested documents were skipped instead of inserted again.
 
@@ -391,8 +391,8 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 
 ### Week 2 against Monday's estimate
 
-- docs/CAPACITY.md said: 4770 pages, 3172910 tokens. docs/INGEST_REPORT.md says: 5258 pages, 4641626 tokens
-- The difference, and why: Actual ingestion had 488 more pages and 1,468,716 more estimated tokens. The token count increased faster because the actual documents had more text per page than the initial estimate.
+- docs/CAPACITY.md said: 4770 pages, 3172910 tokens. docs/INGEST_REPORT.md says: 5312 pages, 4669373 tokens
+- The difference, and why: The actual ingestion has 542 more pages and 1,496,463 more estimated tokens than Monday's estimate. The additional pages came from the 20th PDF. The higher token count reflects the actual extracted text volume compared with Monday's initial estimate.
 
 ### One thing that went wrong today, and how I fixed it
 

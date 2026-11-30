@@ -511,3 +511,12 @@ Spot checks (5 per strategy, seed 11). For each: could it answer a question on i
 ### One thing that went wrong today, and how I fixed it
 
 The `findstr` search did not show the expected page because the spot-check command selects random chunks. I fixed this by using a SQL query filtered by document, strategy, and page range to inspect the relevant chunks directly.
+
+### Live worker verification
+
+- Ingest request returned HTTP 202 and job was queued successfully.
+- The job failed because PLFS_Annual_Report_2025.pdf was available only on the local laptop.
+- The Render worker could not access the manually downloaded PDF.
+- The failure reason was clearly reported in the dead-letter list.
+- Chunk statistics remained unchanged: fixed 20 documents / 14,282 chunks; structure 20 documents / 25,078 chunks.
+- Live worker chunk creation was not confirmed.

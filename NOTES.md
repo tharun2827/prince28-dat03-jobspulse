@@ -439,3 +439,75 @@ The first download run was interrupted after 10 seconds. I restarted the fetcher
 ### Q10. How does the unemployment rate differ between male and female graduates in Tamil Nadu?
 - Document title: PLFS Annual Report 2023-24
 - Page number: 266–267
+
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 20 | 20 |
+| Chunks | 14,282 | 25,078 |
+| Parents (bigger context) | 0 | 4,310 |
+| Tokens in all chunks | 5,506,390 | 4,737,571 |
+| Smallest | 72 | 1 |
+| 10% are below | 347 | 10 |
+| Median | 398 | 127 |
+| 90% are below | 400 | 399 |
+| Largest | 400 | 1,938 |
+| Tiny (under 20 tokens) | 0 | 5,425 |
+| Over the limit | 0 | 1,508 |
+| Exact duplicates | 115 | 4,507 |
+| Document with most chunks | PLFS Annual Report 2017-18 (20%) | PLFS Annual Report 2021-22 (11%) |
+| of kind `list` | 0 | 341 |
+| of kind `table` | 0 | 3,603 |
+| of kind `text` | 14,282 | 21,134 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49                                0
+      50-99                                4
+    100-199                                5
+    200-299                                8
+    300-399 ############################## 11844
+    400-599 ######                         2421
+    600-999                                0
+      1000+                                0
+structure
+       0-49 ############################## 8650
+      50-99 ##########                     2915
+    100-199 ###########                    3253
+    200-299 ##########                     2775
+    300-399 #################              5015
+    400-599 ######                         1696
+    600-999 ##                             614
+      1000+ #                              160
+```
+<!-- chunks:end -->
+
+### D11 · My decision
+
+Spot checks (5 per strategy, seed 11). For each: could it answer a question on its own?
+
+| # | Strategy | Document, page | Tokens | Makes sense alone? | Problem (cut table, mid-sentence, no section…) |
+|---|---|---|---:|---|---|
+| 1 | structure | PLFS Quarterly Bulletin Oct-Dec 2023, p.43 | 3 | No | Only (01-99) is present. |
+| 2 | structure | PLFS Quarterly Bulletin Oct-Dec 2023, p.45 | 9 | No | Only column labels, no table data. |
+| 3 | structure | PLFS Quarterly Bulletin Jul-Sep 2023, p.18 | 14 | No | Dates and text are fragmented. |
+| 4 | structure | PLFS Quarterly Bulletin Oct-Dec 2022, p.26 | 11 | No | Numerical values without clear labels. |
+| 5 | structure | PLFS Quarterly Bulletin Apr-Jun 2024, p.37 | 10 | No | Tamil Nadu values without table context. |
+| 6 | fixed | PLFS Annual Report 2023-24, p.285 | 393 | Partly | Table and headings are mixed; incomplete table. |
+| 7 | fixed | PLFS Quarterly Bulletin Oct-Dec 2024, p.6 | 358 | No | Repeated text and malformed table. |
+| 8 | fixed | PLFS Annual Report 2017-18, p.419 | 398 | Partly | Repeated table column labels. |
+| 9 | fixed | PLFS Annual Report 2017-18, p.589 | 399 | Partly | Text is cut off mid-word. |
+| 10 | fixed | PLFS Annual Report 2017-18, p.635 | 397 | Partly | Table rows are fragmented. |
+
+- The chunk that holds the answer to my question 1 ("What was the unemployment rate for youth aged 15-29 in Tamil Nadu in the latest PLFS annual report?"): structure chunk 12638 (page 133-134), fixed chunk 36462 (page 136-137). I would rather show the model the structure chunk because it preserves section and table context better.
+- I chose the fixed strategy because it has 0 chunks below 20 tokens, compared with 5,425 in structure, and the spot checks showed that structure creates tiny fragments containing only labels or values.
+- Chunk size: 400 tokens, because fixed chunks stay within the 400-token limit and have a median of 398 tokens.
+
+### One thing that went wrong today, and how I fixed it
+
+The `findstr` search did not show the expected page because the spot-check command selects random chunks. I fixed this by using a SQL query filtered by document, strategy, and page range to inspect the relevant chunks directly.

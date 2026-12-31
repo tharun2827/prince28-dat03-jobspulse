@@ -520,3 +520,35 @@ The `findstr` search did not show the expected page because the spot-check comma
 - The failure reason was clearly reported in the dead-letter list.
 - Chunk statistics remained unchanged: fixed 20 documents / 14,282 chunks; structure 20 documents / 25,078 chunks.
 - Live worker chunk creation was not confirmed.
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---|---|---|---|---|---|---|
+| gemini-embedding-001 @ 768 | 29% | 0.10 | 14,282 | 43.9 | 461 | 0.76 | 0.77 |
+| local:BAAI/bge-small-en-v1.5 @ 384 | 14% | 0.04 | 14,282 | 21.9 | 93 | 0.79 | 0.82 |
+
+Rank of the first right chunk for every question (- = not in the top 20):
+
+| # | Question | gemini-embedding-001 @ 768 | local:BAAI/bge-small-en-v1.5 @ 384 |
+|---|---|---|---|
+| 1 | What was the unemployment rate for youth aged 15-29 in Tamil Nadu in t | - | - |
+| 2 | What is the difference between usual status and current weekly status  | 3 | - |
+| 3 | What was the female labour force participation rate in India in PLFS 2 | - | - |
+| 4 | Compare urban unemployment in Tamil Nadu and Karnataka in the latest q | 3 | 4 |
+| 5 | What was the women employment rate in Tamil Nadu for the age group 15- | - | - |
+| 6 | What percentage of Tamil Nadu's workforce is employed in agriculture,  | - | - |
+| 7 | How does the unemployment rate differ between male and female graduate | - | - |
+<!-- embeddings:end -->
+
+### D12 · Embeddings
+
+- First full run: **14,167 chunk texts, 510 requests, 126.13 min** (Local BGE). Second run: embedded=**0**, requests=**0** (the cache hit).
+- I chose **gemini-embedding-001 at 768 numbers** because it achieved better retrieval performance (hit@5 **29% against 14%**).
+- A question both models got wrong: "What was the unemployment rate for youth aged 15-29 in Tamil Nadu in the latest PLFS annual report?" Why: **The relevant chunk was not retrieved. Both models retrieved older or less relevant PLFS chunks instead.**
+- Best score of my unanswerable question 6: **0.595 (Gemini), 0.661 (Local BGE)**. Lowest best score of an answerable one: **0.729 (Gemini), 0.721 (Local BGE)**.
+
+### One thing that went wrong today, and how I fixed it
+
+I reached the Gemini API daily request limit while generating embeddings. I waited for the daily quota to reset and continued embedding on subsequent days. The cache preserved previously generated embeddings, avoiding repeated API requests.

@@ -1,0 +1,10 @@
+{"q": "What was the unemployment rate for youth aged 15-29 in Tamil Nadu in the latest PLFS annual report?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 134}]}
+{"q": "What is the difference between usual status and current weekly status in PLFS?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 512}]}
+{"q": "What was the female labour force participation rate in India in PLFS 2023-24?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 35}]}
+{"q": "I am writing on educated youth unemployment in Tamil Nadu. Give me the trend for graduates aged 15-29 over all available years, with definitions, and say where the series breaks.", "expect": []}
+{"q": "Compare urban unemployment in Tamil Nadu and Karnataka in the latest quarterly bulletin.", "expect": [{"doc": "PLFS Quarterly Bulletin July-September 2024", "page": 48}]}
+{"q": "How many jobs will Chennai IT companies add next year?", "expect": []}
+{"q": "What was the women employment rate in Tamil Nadu for the age group 15-29?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 128}]}
+{"q": "Which Indian states have the highest educated youth unemployment?", "expect": []}
+{"q": "What percentage of Tamil Nadu's workforce is employed in agriculture, manufacturing and services?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 234}]}
+{"q": "How does the unemployment rate differ between male and female graduates in Tamil Nadu?", "expect": [{"doc": "PLFS Annual Report 2023-24", "page": 266}]}
